@@ -23,18 +23,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/teaching/";
           },
-        },{id: "nav-atlas",
-          title: "atlas",
-          description: "The printed record of Puerto Rico&#39;s towns, 1899–1960, digitized.",
+        },{id: "nav-data",
+          title: "data",
+          description: "Historical data on Puerto Rico I&#39;ve digitized along the way.",
           section: "Navigation",
           handler: () => {
-            window.location.href = "/atlas/";
+            window.location.href = "/data/";
           },
         },{id: "post-digitizing-puerto-rico-1899-1960",
         
           title: "Digitizing Puerto Rico, 1899–1960",
         
-        description: "How I read Puerto Rico&#39;s printed records with vision-language models.",
+        description: "How I read Puerto Rico&#39;s old printed records with AI models.",
         section: "Posts",
         handler: () => {
           
