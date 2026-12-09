@@ -13,6 +13,7 @@ plate:
 
 ## teaching assistant
 
+- ECO101: Principles of Microeconomics -- Fall 2026
 - ECO364: International Trade -- Winter 2026, 2024-25
 - ECO403: Economic Development -- Fall 2025
 - ECO421: International Trade Policy -- Fall 2025

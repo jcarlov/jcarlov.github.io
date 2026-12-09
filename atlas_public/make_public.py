@@ -231,8 +231,8 @@ s = (SRC / "index.html").read_text()
 s = lit(s, "<title>Barrio Atlas of Puerto Rico</title>", "<title>PR Historical Data</title>")
 s = lit(s, "<h1>Barrio Atlas of Puerto Rico</h1>", "<h1>PR Historical Data</h1>")
 s = once(s, r'<p class="sub">.*?</p>',
-         '<p class="sub">Puerto Rico\'s 898 barrios, 1899–1960: the land, the people, and each town\'s record in the censuses, '
-         'the Governor\'s reports and the elections. Pick a measure on the left, hover over a barrio or town to see its numbers, '
+         '<p class="sub">Puerto Rico\'s 898 barrios, 1899 to 1960 (each source covers different years). '
+         'Pick a measure on the left, hover over a barrio or town to see its numbers, '
          'and click a barrio to follow it over time. ' + DATA_NOTE + '</p>', flags=re.S, what="sub")
 s = once(s, r'<div class="meta">.*?</div>',
          '<div class="meta">2020 barrios (TIGER), as land<br>Mona and Monito not drawn<br>'
