@@ -316,6 +316,46 @@ for k in keys:
     else:
         src = CENSUS   # the municipios in the censuses
     s = set_field(s, k, "src", src + ".")
+# the sources behind each group, linked under its heading in the index
+TERRAIN = a("https://registry.opendata.aws/terrain-tiles/", "AWS Terrain Tiles")
+TIGER_A = a(TIGER, "Census Bureau TIGER/Line 2020")
+SHORE = a("https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html", "Census Bureau shoreline")
+WCLIM_A = a("https://www.worldclim.org/data/worldclim21.html", "WorldClim 2.1")
+SOILG_A = a("https://soilgrids.org/", "SoilGrids 2.0")
+SSURGO_A = a("https://websoilsurvey.nrcs.usda.gov/", "USDA soil surveys (SSURGO)")
+GAEZ_A = a("https://gaez.fao.org/", "FAO GAEZ v5")
+WILSON_A = a("https://pubs.usgs.gov/publication/wsp32", "Wilson's 1899 crop map (USGS)")
+CENSUS_A = a("https://www.census.gov/programs-surveys/decennial-census/decade/decennial-publications.html",
+             "the published censuses (Census Bureau)")
+GOV_A = a("https://catalog.hathitrust.org/Search/Home?lookfor=annual+report+of+the+governor+of+porto+rico&type=title",
+          "the Governor's annual reports (HathiTrust)")
+GROUP_SOURCES = {
+    "Terrain": [TERRAIN, TIGER_A],
+    "Water": [a("https://www.openstreetmap.org/copyright", "OpenStreetMap"), TERRAIN, SHORE],
+    "Climate": [WCLIM_A],
+    "Soil (top 5 cm)": [SOILG_A, SSURGO_A],
+    "Cane": [TERRAIN, GAEZ_A, WILSON_A],
+    "Coffee": [SSURGO_A, TERRAIN, WCLIM_A, GAEZ_A, WILSON_A],
+    "People, 1899–1960": [CENSUS_A],
+    "Municipios in the censuses": [CENSUS_A],
+    "Land by crop: the Treasurer, 1901–1936": [GOV_A],
+    "Work and wages: the Bureau of Labor, 1915–1942": [GOV_A],
+    "Votes, 1902–1960": [a("https://electionspuertorico.org/archivo/", "<i>El Archivo de las Elecciones en Puerto Rico</i>"),
+                         GOV_A + " for 1902–1908"],
+    "Distances": [TIGER_A],
+}
+groups_on_page = re.findall(r'\n    \["([^"]+)", \[', s[s.index("const GROUPS = ["):])
+if sorted(groups_on_page) != sorted(GROUP_SOURCES):
+    sys.exit(f"groups and their sources differ: {sorted(set(groups_on_page) ^ set(GROUP_SOURCES))}")
+GSRC = {g: ("Sources: " if len(v) > 1 else "Source: ") + " · ".join(v) for g, v in GROUP_SOURCES.items()}
+s = lit(s, "  // ── index and picker ──\n",
+        "  // ── index and picker ──\n  const GSRC = " + json.dumps(GSRC, ensure_ascii=False) + ";\n")
+s = lit(s, 'sec.innerHTML = `<h2>${g}</h2>`;',
+        'sec.innerHTML = `<h2>${g}</h2>` + (GSRC[g] ? `<p class="gsrc">${GSRC[g]}</p>` : "");')
+s = lit(s, ".group ul { list-style: none;",
+        ".group .gsrc { font-size: .72rem; line-height: 1.35; color: var(--ink-3); margin: -2px 0 6px; }\n"
+        ".group .gsrc a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }\n"
+        ".group ul { list-style: none;")
 s = drop_line(s, 'const CHECK = "ranked against')
 # the data: packed into the page, unpacked in the browser
 s = lit(s, "(function () {\n  const A = window.ATLAS;", "(async function () {\n  const A = await window.ATLAS_READY;")

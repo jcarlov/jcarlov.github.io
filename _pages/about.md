@@ -25,4 +25,4 @@ latest_posts:
 
 Welcome! I'm Jeancarlo Vélez-Lebrón, a PhD candidate in Economics at the University of Toronto.
 
-I'm an applied microeconomist working in economic development, economic history and urban economics, drawing on tools from spatial economics and international trade. My current research looks at the impacts of export agriculture in colonial economies. To study this, I digitize and harmonize the US censuses of Puerto Rico, which lets me follow how these economies shaped people's lives across generations. You can read more about the digitization [here](/data/).
+I'm an applied microeconomist working in economic development, economic history and urban economics, drawing on tools from spatial economics and international trade. My current research looks at the impacts of export agriculture in colonial economies. To study this, I digitize and harmonize the US censuses of Puerto Rico, which lets me follow how these economies shaped people's lives across generations.
