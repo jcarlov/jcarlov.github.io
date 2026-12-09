@@ -36,8 +36,8 @@ SRC = Path.home() / "Dropbox/PR_Sugar_Project/jmp/atlas"
 OUT = Path(__file__).resolve().parent.parent / "assets/atlas"
 SHOW_CENTRALES = False   # the user, 9 Dec 2026: "dont show the centrales yet"
 CONTACT = "mailto:j.velezlebron@mail.utoronto.ca"
-BACK = '<a href="/atlas/">About this atlas</a>'
-DATA_NOTE = f'The data behind the maps are not public yet: to use them, <a href="{CONTACT}">contact the author</a>.'
+BACK = '<a href="/data/">About this map</a>'
+DATA_NOTE = f'The data isn\'t public yet, but if you\'d like to use it, <a href="{CONTACT}">email me</a>.'
 
 
 def once(s, pat, new, flags=0, what=""):
@@ -228,13 +228,12 @@ if not SHOW_CENTRALES:
 
 # ── the barrio atlas: page ──────────────────────────────────────────────────────────
 s = (SRC / "index.html").read_text()
-s = lit(s, "<title>Barrio Atlas of Puerto Rico</title>", "<title>Data atlas for Puerto Rico</title>")
-s = lit(s, "<h1>Barrio Atlas of Puerto Rico</h1>", "<h1>Data atlas for Puerto Rico</h1>")
+s = lit(s, "<title>Barrio Atlas of Puerto Rico</title>", "<title>PR Historical Data</title>")
+s = lit(s, "<h1>Barrio Atlas of Puerto Rico</h1>", "<h1>PR Historical Data</h1>")
 s = once(s, r'<p class="sub">.*?</p>',
-         '<p class="sub">The island\'s 898 barrios: the land, water, climate and soils; where cane and coffee could grow; the people from '
-         '1899 on; and each municipio\'s record in the censuses, the Governor\'s annual reports and the elections, with towns, rivers and '
-         'old rail on top. Pick a measure; hover a barrio or town for its numbers; click a barrio to follow it over time. '
-         + DATA_NOTE + '</p>', flags=re.S, what="sub")
+         '<p class="sub">Puerto Rico\'s 898 barrios, 1899–1960: the land, the people, and each town\'s record in the censuses, '
+         'the Governor\'s reports and the elections. Pick a measure on the left, hover over a barrio or town to see its numbers, '
+         'and click a barrio to follow it over time. ' + DATA_NOTE + '</p>', flags=re.S, what="sub")
 s = once(s, r'<div class="meta">.*?</div>',
          '<div class="meta">2020 barrios (TIGER), as land<br>Mona and Monito not drawn<br>'
          + ('<a href="centrales.html">The sugar centrales →</a><br>' if SHOW_CENTRALES else "")
