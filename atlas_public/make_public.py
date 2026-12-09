@@ -37,6 +37,10 @@ OUT = Path(__file__).resolve().parent.parent / "assets/atlas"
 SHOW_CENTRALES = False   # the user, 9 Dec 2026: "dont show the centrales yet"
 CONTACT = "mailto:j.velezlebron@mail.utoronto.ca"
 BACK = '<a href="/data/">About this map</a>'
+CENSUS_NOTE = ('The census figures are as printed in the original volumes. Over the years the census changed what it counted, '
+               'and where, so some figures can\'t be compared from one census to the next. Those measures are marked '
+               '<span class="badge weak">with care</span>, and a census with a known problem is starred (*). '
+               'Click a measure to see why.')
 DATA_NOTE = f'The data isn\'t public yet, but if you\'d like to use it, <a href="{CONTACT}">email me</a>.'
 
 
@@ -222,6 +226,29 @@ for v in A["care"].values():
         if len(hit) != 1:
             sys.exit(f"care note matched {len(hit)} plain notes, not one: {x[:80]}")
         v[y] = hit[0]
+# a warning stays only where the census counted differently (where, or what); real events (the hurricanes),
+# small numbers and the 1940 dwellings (within half a percent of households) are not problems with the figures
+TRIM = {   # measure: (years whose warning goes, the new note for the years left, or None to keep it)
+    "households": (["1940"], None),
+    "coffee_lb": (["1935"], "In 1910–1930 coffee is counted in the town the farm was run from: compare regions, not single towns. "
+                            "1930 and 1935 come after the hurricanes of 1928 and 1932."),
+    "tobacco_cuerdas": (["1935", "1940", "1950", "1960"], "In 1910–1930 tobacco land is counted in the town the farm was run from: "
+                                                         "compare regions, not single towns. Outside the tobacco districts the numbers are small."),
+    "employed_sugar_mills": (["1940"], "1950–1960 count \"sugar processing\" rather than sugar mills. The numbers are small (0–30 in most towns)."),
+}
+for k, (gone, note) in TRIM.items():
+    c = A["care"][k]
+    if not set(gone) <= set(c):
+        sys.exit(f"the warnings for {k} have changed: {sorted(c)}")
+    for y in gone:
+        del c[y]
+    for y in c:
+        c[y] = note or c[y]
+    if not c:
+        del A["care"][k]
+for k in A["tiers"]:
+    if not A["care"].get(k):
+        A["tiers"][k] = "reliable"
 if not SHOW_CENTRALES:
     A["mills"]["features"] = []
     A["mill_years"] = {}
@@ -249,6 +276,7 @@ s = once(s, r'<div class="foot">.*?(\n\s*</div>\n\s*</main>)',
          + '        <div>Towns: each municipio\'s town in 1899, sized by its people. Old rail: OpenStreetMap\'s abandoned lines (partial). '
          'Barrio and municipio lines moved between 1899 and 1960, so the census figures are shown for groups with fixed borders: '
          '474 barrio groups and 64 municipio groups. Each measure names its source under "About this measure".</div>\n'
+         '        <div>' + CENSUS_NOTE + '</div>\n'
          '        <div>' + DATA_NOTE + '</div>\n'
          '        <div>Built by Jeancarlo Vélez Lebrón (University of Toronto) (<span id="built"></span>). ' + BACK + '.</div>'
          r"\1", flags=re.S, what="foot")
@@ -293,11 +321,11 @@ s = s.replace("best: true, ", "")
 s = lit(s, '(v.best ? `<span class="badge">best fit</span>` : "") +', "")
 s = lit(s, 'v.t + (v.best ? " (best fit)" : "")', "v.t")
 s = lit(s, '(tier && tier !== "reliable" ? `<span class="badge ${tier === "partly reliable" ? "" : "weak"}">${tier === "partly reliable" ? "partly" : tier.replace(" only", "")}</span>` : "")',
-        '(tier && tier !== "reliable" ? `<span class="badge weak">with care</span>` : "")')
+        '(tier && tier !== "reliable" ? `<span class="badge weak" title="The census counted this differently over the years: click to see why">with care</span>` : "")')
 s = lit(s, 'tierLine = `<p class="warn"><b>${((A.tiers || {})[v.k] || "").replace(/^./, c => c.toUpperCase())}.</b> ` +\n'
            '        (good.length ? `Reliable in ${good.join(", ")}. ` : "Not reliable in any census as is. ") + why.join(" ") + "</p>";',
         'tierLine = (A.tiers || {})[v.k] === "reliable" || !why.length ? "" : `<p class="warn"><b>Use with care.</b> ` +\n'
-        '        (good.length ? `Sound in ${good.join(", ")}. ` : "") + why.join(" ") + "</p>";')
+        '        (good.length ? `No known problem in ${good.join(", ")}. ` : "") + why.join(" ") + "</p>";')
 for k, new in ABOUT.items():
     s = set_field(s, k, "about", new)
 for k, new in WARN.items():
@@ -355,6 +383,30 @@ s = lit(s, 'sec.innerHTML = `<h2>${g}</h2>`;',
 s = lit(s, ".group ul { list-style: none;",
         ".group .gsrc { font-size: .72rem; line-height: 1.35; color: var(--ink-3); margin: -2px 0 6px; }\n"
         ".group .gsrc a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }\n"
+        ".group ul { list-style: none;")
+# the marks: stars only where some censuses have a problem and others don't (when every census has one,
+# the warning box says so instead); a key beside the years and at the top of the index
+s = lit(s, "  // ── index and picker ──\n",
+        "  function marks(v) {   // the censuses to star: none when every census shown has the same kind of problem\n"
+        "    const c = (A.care || {})[v.k] || {}, ys = yearsOf(v);\n"
+        "    return ys.length && ys.every(y => c[y]) ? {} : c;\n"
+        "  }\n"
+        "  // ── index and picker ──\n")
+s = lit(s, "  GROUPS.forEach(([g, vs]) => {\n    if (!vs.length) return;",
+        "  index.insertAdjacentHTML(\"beforeend\", '<p class=\"ikey\"><span class=\"badge weak\">with care</span> the census counted this "
+        "differently over the years, so not every census compares. Click it to see why.</p>');\n"
+        "  GROUPS.forEach(([g, vs]) => {\n    if (!vs.length) return;")
+s = lit(s, '<span class="chips" id="years"></span>',
+        '<span class="chips" id="years"></span><span class="carekey" id="carekey" hidden>* a known problem in this census: hover over it</span>')
+s = lit(s, '      const care = (A.care || {})[v.k] || {};\n      ys.forEach(y => {',
+        '      const care = marks(v);\n      document.getElementById("carekey").hidden = !ys.some(y => care[y]);\n      ys.forEach(y => {')
+s = lit(s, '    const care = (A.care || {})[v.k] || {};\n    const x = d3.scaleLinear()',
+        '    const care = marks(v);\n    const x = d3.scaleLinear()')
+s = lit(s, '(notes.length ? " Dashed points and starred censuses: " + notes.join(" ") : "")',
+        '(notes.length ? (Object.keys(marks(v)).length ? " Dashed points and starred censuses: " : " In every census: ") + notes.join(" ") : "")')
+s = lit(s, ".group ul { list-style: none;",
+        ".ikey { font-size: .72rem; line-height: 1.4; color: var(--ink-3); margin: 0 0 14px; }\n"
+        ".carekey { font-size: .72rem; color: var(--ink-3); }\n"
         ".group ul { list-style: none;")
 s = drop_line(s, 'const CHECK = "ranked against')
 # the data: packed into the page, unpacked in the browser
