@@ -160,6 +160,7 @@ include: ["_pages", "_scripts"]
 exclude:
   - AGENTS.md
   - ANALYTICS.md
+  - atlas_public/
   - bin/
   - CLAUDE.md
   - CONTRIBUTING.md
@@ -225,7 +226,7 @@ sass:
 
 jekyll-minifier:
   compress_javascript: false # set to false since we are using terser as the js minifier
-  exclude: ["robots.txt", "assets/js/search/*.js"]
+  exclude: ["robots.txt", "assets/js/search/*.js", "assets/atlas/*"] # the atlas pages are built by atlas_public/make_public.py
 
 # -----------------------------------------------------------------------------
 # Terser
