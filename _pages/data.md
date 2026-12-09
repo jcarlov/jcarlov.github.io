@@ -7,7 +7,7 @@ nav: true
 nav_order: 4
 ---
 
-## [PR Historical Data →](/assets/atlas/)
+<p style="font-size: 1.4rem; margin: 0.5rem 0 1.25rem"><a href="/assets/atlas/"><b>PR Historical Data →</b></a></p>
 
 For my research on Puerto Rico's economic history, I've been digitizing a lot of old printed records. [PR Historical Data](/assets/atlas/) is a map where you can browse what I have so far, barrio by barrio and town by town, from 1899 to 1960. It has:
 
