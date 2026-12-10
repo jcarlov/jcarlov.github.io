@@ -191,7 +191,7 @@ s = once(s, r'<div class="foot">.*?(\n\s*</div>\n\s*</main>)',
          '474 barrio groups and 64 municipio groups. Each measure names its source under "About this measure".</div>\n'
          '        <div>' + census_note + '</div>\n'
          '        <div>' + DATA_NOTE + '</div>\n'
-         '        <div>Built by Jeancarlo Vélez Lebrón (University of Toronto) (<span id="built"></span>). ' + BACK + '.</div>'
+         '        <div>Built by Jeancarlo Vélez-Lebrón (University of Toronto) (<span id="built"></span>). ' + BACK + '.</div>'
          r"\1", flags=re.S, what="foot")
 s = drop_line(s, '{ k: "cane_pred"')
 s = drop_line(s, '{ k: "coffee_pred"')
@@ -276,7 +276,7 @@ s = once(s, r'\n\s*<section class="sheet rel" id="s-use">.*?</section>', "", fla
 s = once(s, r'<p class="note">Built by .*?</p>',
          '<p class="note">Sources: the sugar manuals and trade lists of 1899–1960 (the annual crop of each central), Ferreras '
          '(1902), Héctor Ruiz\'s notes, the USGS topographic sheets of 1935–1969, Google Maps and Wikidata. Built by Jeancarlo '
-         'Vélez Lebrón (University of Toronto). ' + BACK + '.</p>', flags=re.S, what="built note")
+         'Vélez-Lebrón (University of Toronto). ' + BACK + '.</p>', flags=re.S, what="built note")
 s = drop_line(s, '<script src="data/waves.js"></script>')
 s = once(s, r"\n\s*// ── openings and closings, census by census.*?(\n\s*\(function lifelines\(\))", r"\1", flags=re.S, what="waves code")
 s = once(s, r"\n\s*// ── for the designs ──.*?(\n\s*// ── the register ──)", r"\1", flags=re.S, what="designs code")

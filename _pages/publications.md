@@ -28,7 +28,7 @@ plate:
       <div class="row">
         <div class="col-sm-12">
           <div class="title">China's Evolving Role in Asian Trade: A Network Approach</div>
-          <div class="author"><em>Jeancarlo Vélez Lebrón</em></div>
+          <div class="author"><em>Jeancarlo Vélez-Lebrón</em></div>
           <div class="periodical"><em>Universidad de Puerto Rico, Recinto Río Piedras</em>, 2020</div>
           <div class="periodical">MA Thesis</div>
           <div class="links">

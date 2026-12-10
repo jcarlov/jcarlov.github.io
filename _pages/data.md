@@ -22,4 +22,4 @@ The originals are all public: the old census volumes are on the [Census Bureau's
 
 The data isn't public yet, since I'm still cleaning it, but if you'd like to use it, [email me](mailto:j.velezlebron@mail.utoronto.ca). I'd also love to hear about any mistakes you spot. If the map is useful to you, I'd appreciate a citation:
 
-> Vélez Lebrón, Jeancarlo (2026). _PR Historical Data, 1899–1960_. <https://jcarlov.github.io/data/>
+> Vélez-Lebrón, Jeancarlo (2026). _PR Historical Data, 1899–1960_. <https://jcarlov.github.io/data/>
