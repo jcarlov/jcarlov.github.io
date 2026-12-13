@@ -90,8 +90,19 @@ table.table a {
 // 57ch is ~574px, which does bind, and lands the line near 72 characters.
 // Capped on the prose rather than on $max-content-width, so the plates,
 // tables and the publication list keep the full column.
+//
+// One measure, not three. The cap sat on paragraphs alone, so on the data
+// page a bulleted list and a blockquote each ran the full 630px column
+// while the prose above and below them stopped at 574px -- three different
+// right edges in a single column, which is what read as untidy. A list and
+// a quotation are prose, so they take the prose measure. `ch` is relative
+// to the element's own font-size, which is why the blockquote is set back
+// to 1rem below: at one body size the cap resolves to one width everywhere.
 .about-bio p,
-.post article p {
+.post article p,
+.post article ul,
+.post article ol:not(.bibliography),
+.post article blockquote {
   max-width: 57ch;
 }
 
@@ -103,6 +114,20 @@ table.table a {
 .about-bio > p,
 .post article > p {
   margin-bottom: 1.4rem;
+}
+
+// Weight. The site runs on three: 300 for the display sizes, 400 for the
+// body, 500 for labels, the navbar and the buttons under each entry. `b`
+// and `strong` came in at the browser's 700 and put the heaviest type on
+// the site into the middle of a paragraph -- the run-in labels on the data
+// page outweighed the Spectral title above them. 500 is the step up the
+// rest of the site already uses, and it is enough to mark a label when the
+// label also ends in a colon.
+.about-bio strong,
+.about-bio b,
+.post article strong,
+.post article b {
+  font-weight: 500;
 }
 
 // Bootstrap sets .font-weight-bold to 700!important, which would drop a bold
@@ -185,15 +210,24 @@ table.table a {
   }
 }
 
+// The only quotation on this site is the citation at the foot of the data
+// page, and it was styled as a pull-quote: 1.2rem, so the citation was set
+// larger than the paragraph asking for it, behind a 5px green bar heavier
+// than any other rule on the page. Reference matter should sit under the
+// prose, not over it -- body size, muted ink, and a hairline in the divider
+// colour, which is the weight every other rule here is drawn at. The three
+// callout variants below set their own colours and are unaffected.
 blockquote {
   background: var(--global-bg-color);
-  border-left: 5px solid var(--global-theme-color);
-  margin: 1.5em 0;
-  padding: 1em;
-  font-size: 1.2rem;
+  border-left: 2px solid var(--global-divider-color);
+  margin: 2rem 0;
+  padding: 0.15rem 0 0.15rem 1.1rem;
+  font-size: 1rem;
+  color: var(--global-text-color-light);
 
   p {
     margin-bottom: 0;
+    color: inherit;
   }
 
   /* Tips, warnings, and dangers blockquotes */

@@ -171,6 +171,47 @@ ul.task-list input[type="checkbox"] {
   padding-left: 1.1rem;
 }
 
+// A list sits in the same vertical rhythm as the prose around it. Bootstrap
+// ends one at 1rem, a third of a line short of the 1.4rem a paragraph gets,
+// so the gap under a list closed up while the gap above it stayed open.
+.post article ul,
+.post article ol:not(.bibliography) {
+  margin-bottom: 1.4rem;
+}
+
+// The link to the atlas, at the head of the data page.
+//
+// It was set inline at 1.4rem inside a `<b>`: 22px of 700-weight Inter,
+// optically heavier than the Spectral title above it, at a size used
+// nowhere else on the site. It should lead the page -- it is the only
+// thing on it to click through to -- but a step above the body is enough
+// to do that, at the 500 the rest of the site marks things with.
+//
+// The arrow is decoration, so it is hidden from screen readers and set
+// `inline-block`: a decoration does not propagate into an atomic inline
+// box, which is the only way to keep the underline off it, since a child
+// cannot otherwise cancel its parent's underline.
+//
+// Spacing is deliberately not set here. `.post article > p` already carries
+// the 1.4rem that every paragraph on the site gets, at a specificity this
+// class cannot reach without a fight, and the lede wants the same rhythm as
+// the prose it introduces -- so it rides the shared rule rather than
+// declaring a margin that would never apply.
+.lede-link {
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.008em;
+
+  a {
+    text-underline-offset: 3px;
+  }
+}
+
+.lede-link__arrow {
+  display: inline-block;
+  margin-left: 0.35em;
+}
+
 // Scoped to bullet and numbered lists written in markdown. Unscoped, this
 // also matched `ol.bibliography li` -- at equal specificity to the rule in
 // _publications.scss and loading after it, so it quietly won, and every
