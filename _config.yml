@@ -9,11 +9,11 @@ last_name: "Vélez-Lebrón"
 contact_note: >
 
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  PhD student in Economics at the University of Toronto. Research in development economics, economic history, and spatial economics.
+  PhD candidate in Economics at the University of Toronto. Applied microeconomist working in economic development, economic history and urban economics.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-keywords: economics, development-economics, economic-history, spatial-economics, puerto-rico
+keywords: economics, economic-development, economic-history, urban-economics, puerto-rico
 lang: en
 icon: favicon.png # a crop of the Oller detail used on the research page
 
