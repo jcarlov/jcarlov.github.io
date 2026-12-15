@@ -20,6 +20,6 @@ In addition, I've digitized much of the aggregate historical data on Puerto Rico
 
 The originals are all public: the old census volumes are on the [Census Bureau's website](https://www.census.gov/programs-surveys/decennial-census/decade/decennial-publications.html), the Governor's reports on [HathiTrust](https://catalog.hathitrust.org/Search/Home?lookfor=annual+report+of+the+governor+of+porto+rico&type=title), and the election returns at [_El Archivo de las Elecciones en Puerto Rico_](https://electionspuertorico.org/archivo/). I'm also writing a short document on the process I used to digitize these!
 
-The data isn't public yet, since I'm still cleaning it, but if you'd like to use it, [email me](mailto:j.velezlebron@mail.utoronto.ca). I'd also love some feedback! If the map is useful to you, I'd appreciate a citation:
+The data isn't public yet, since I'm still cleaning it, but if you'd like to use it, [email me](mailto:j.velezlebron@mail.utoronto.ca). I'd also love some feedback! If the data is useful to you, I'd appreciate a citation:
 
 > Vélez-Lebrón, Jeancarlo (2026). _PR Historical Data, 1899–1960_. <https://jcarlov.github.io/data/>
